@@ -1,16 +1,11 @@
 package dev.lacky.visuals;
 
 import net.fabricmc.api.ClientModInitializer;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
-public class LuckyVisualsClient implements ClientModInitializer {
-
-    public static final String MOD_ID = "lacky_visuals";
-    public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
+public class LackyVisualsClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
-        LOGGER.info("Lucky Visuals loaded!");
+        System.out.println("Lacky Visuals loaded!");
     }
 }
