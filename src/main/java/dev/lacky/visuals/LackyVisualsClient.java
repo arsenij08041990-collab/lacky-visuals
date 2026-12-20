@@ -1,4 +1,5 @@
 
+
 package dev.lacky.visuals;
 
 import net.fabricmc.api.ClientModInitializer;
@@ -17,7 +18,7 @@ public class LackyVisualsClient implements ClientModInitializer {
     public void onInitializeClient() {
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             boolean pressed = GLFW.glfwGetKey(
-                client.getWindow().getWindow(),
+                client.getWindow().getHandle(),
                 GLFW.GLFW_KEY_RIGHT_SHIFT
             ) == GLFW.GLFW_PRESS;
 
@@ -31,7 +32,7 @@ public class LackyVisualsClient implements ClientModInitializer {
 
     private static class LackyMenu extends Screen {
 
-        private String selected = "VISUALS";
+        private String selected = "Graphics";
 
         protected LackyMenu() {
             super(Component.literal("Lacky Visuals"));
@@ -43,14 +44,19 @@ public class LackyVisualsClient implements ClientModInitializer {
             int y = height / 2;
 
             String[] names = {
-                "Graphics", "Particles",
-                "Animations", "Target HUD",
-                "Armor & Totem", "Keystrokes",
-                "Crosshair Editor", "Colors & Interface"
+                "Graphics",
+                "Particles",
+                "Animations",
+                "Target HUD",
+                "Armor & Totem",
+                "Keystrokes",
+                "Crosshair Editor",
+                "Colors & Interface"
             };
 
             for (int i = 0; i < names.length; i++) {
                 final String name = names[i];
+
                 int bx = x - 145 + (i % 2) * 150;
                 int by = y - 45 + (i / 2) * 32;
 
@@ -67,26 +73,46 @@ public class LackyVisualsClient implements ClientModInitializer {
         }
 
         @Override
-        public void render(GuiGraphics graphics, int mouseX,
-                           int mouseY, float delta) {
-            graphics.fill(0, 0, width, height, 0xCC050B18);
+        public void render(
+            GuiGraphics graphics,
+            int mouseX,
+            int mouseY,
+            float delta
+        ) {
+            graphics.fill(
+                0, 0, width, height,
+                0xCC050B18
+            );
 
             int x = width / 2;
             int y = height / 2;
 
-            graphics.fill(x - 160, y - 115, x + 160,
-                          y + 135, 0xFF101E35);
+            graphics.fill(
+                x - 160, y - 115,
+                x + 160, y + 135,
+                0xFF101E35
+            );
 
-            graphics.fill(x - 160, y - 115, x + 160,
-                          y - 111, 0xFF00BFFF);
-
-            graphics.drawCenteredString(
-                font, "LACKY VISUALS", x, y - 98, 0xFF00BFFF
+            graphics.fill(
+                x - 160, y - 115,
+                x + 160, y - 111,
+                0xFF00BFFF
             );
 
             graphics.drawCenteredString(
-                font, "SELECTED: " + selected,
-                x, y + 82, 0xFFFFFFFF
+                font,
+                "LACKY VISUALS",
+                x,
+                y - 98,
+                0xFF00BFFF
+            );
+
+            graphics.drawCenteredString(
+                font,
+                "SELECTED: " + selected,
+                x,
+                y + 82,
+                0xFFFFFFFF
             );
 
             super.render(graphics, mouseX, mouseY, delta);
