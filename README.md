@@ -1,22 +1,52 @@
-# Lacky Visuals
 
-Client-side Fabric starter for Minecraft 1.21.11.
+# 💙 LACKY VISUALS
 
-## Cloud build (no local Java, Gradle, or IDE required)
+<p align="center">
+  <strong>⚡ Blue / Neon Edition ⚡</strong>
+</p>
 
-1. Create a free GitHub account at https://github.com/.
-2. Create a new repository named `LackyVisuals`.
-3. Upload the contents of this folder to the repository (keep the `.github` folder).
-4. Open the repository's **Actions** tab.
-5. Select **Build Lacky Visuals**, then **Run workflow** (or wait for the first push build).
-6. Open the successful workflow run and download the `lacky-visuals-jar` artifact.
-7. Extract the downloaded artifact ZIP. Put the `.jar` in your Minecraft `mods` folder.
+<p align="center">
+  Визуальный Fabric-мод для Minecraft Java 1.21.11
+</p>
 
-The current source is an early GUI scaffold, not the complete ten-feature client. The build workflow compiles the project; it does not implement unfinished modules automatically.
+---
 
-## Requirements
-Minecraft 1.21.11, Fabric Loader, Fabric API 0.141.7+1.21.11, Java 21 (on the build runner).
+## 🌌 О проекте
 
-## Local build
-If you ever want to build locally, use JDK 21 and Gradle 8.14.3:
-`gradle build`.
+**Lacky Visuals** — проект визуального мода с синим неоновым стилем, настраиваемым интерфейсом и удобными игровыми элементами.
+
+## ✨ Возможности проекта
+
+- 🎨 Custom Colors — настройка цветов
+- 🖥️ ClickGUI — меню настроек
+- 💎 HUD — игровой интерфейс
+- 🎯 Target HUD — информация о цели
+- ⌨️ Keystrokes — отображение WASD
+- ✚ Crosshair Editor — настройка прицела
+- 🔥 Particles — эффекты частиц
+- ⚡ Animations — анимации
+- 🛡️ Armor HUD — отображение брони
+- ☠️ Totem Counter — счётчик тотемов
+
+## 🎮 Управление
+
+| Клавиша | Действие |
+|---|---|
+| Right Shift | Открыть ClickGUI |
+| WASD | Отображение движения |
+
+## 💠 Информация
+
+- Minecraft: Java 1.21.11
+- Mod Loader: Fabric
+- Java: 21
+- Стиль: Blue / Neon
+- Название: Lacky Visuals
+
+---
+
+<p align="center">
+  💙 <strong>LACKY VISUALS</strong> 💙
+  <br>
+  Made with passion.
+</p>
