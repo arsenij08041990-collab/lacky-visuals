@@ -1,12 +1,13 @@
 
+
 package dev.lacky.visuals;
 
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.gui.DrawContext;
-import net.minecraft.client.gui.screen.Screen;
-import net.minecraft.text.Text;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.network.chat.Component;
 import org.lwjgl.glfw.GLFW;
 
 public class LackyVisualsClient implements ClientModInitializer {
@@ -16,14 +17,12 @@ public class LackyVisualsClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
-            if (client.getWindow() == null) return;
-
             boolean pressed = GLFW.glfwGetKey(
-                client.getWindow().getHandle(),
+                client.getWindow().getWindow(),
                 GLFW.GLFW_KEY_RIGHT_SHIFT
             ) == GLFW.GLFW_PRESS;
 
-            if (pressed && !wasPressed && client.currentScreen == null) {
+            if (pressed && !wasPressed && client.screen == null) {
                 client.setScreen(new LackyMenu());
             }
 
@@ -34,65 +33,47 @@ public class LackyVisualsClient implements ClientModInitializer {
     private static class LackyMenu extends Screen {
 
         protected LackyMenu() {
-            super(Text.literal("Lacky Visuals"));
+            super(Component.literal("Lacky Visuals"));
         }
 
         @Override
-        public void render(DrawContext context, int mouseX,
+        public void render(GuiGraphics graphics, int mouseX,
                            int mouseY, float delta) {
-            this.renderBackground(context, mouseX, mouseY, delta);
+            graphics.fill(0, 0, width, height, 0xCC050B18);
 
-            int centerX = width / 2;
-            int centerY = height / 2;
+            int x = width / 2;
+            int y = height / 2;
 
-            context.fill(centerX - 150, centerY - 100,
-                         centerX + 150, centerY + 100, 0xEE071426);
+            graphics.fill(x - 155, y - 105, x + 155,
+                          y + 105, 0xFF101E35);
 
-            context.fill(centerX - 150, centerY - 100,
-                         centerX + 150, centerY - 97, 0xFF00BFFF);
+            graphics.fill(x - 155, y - 105, x + 155,
+                          y - 101, 0xFF00BFFF);
 
-            context.drawCenteredTextWithShadow(
-                textRenderer, "LACKY VISUALS",
-                centerX, centerY - 80, 0xFF00BFFF
+            graphics.drawCenteredString(
+                font, "LACKY VISUALS", x, y - 80, 0xFF00BFFF
             );
 
-            context.drawTextWithShadow(
-                textRenderer, "Visuals",
-                centerX - 120, centerY - 35, 0xFFFFFFFF
+            graphics.drawString(font, "VISUALS",
+                x - 120, y - 35, 0xFFFFFFFF);
+
+            graphics.drawString(font, "PARTICLES",
+                x - 120, y - 10, 0xFF00BFFF);
+
+            graphics.drawString(font, "ANIMATIONS",
+                x - 120, y + 15, 0xFFFFFFFF);
+
+            graphics.drawCenteredString(
+                font, "Press ESC to close",
+                x, y + 75, 0xFF00BFFF
             );
 
-            context.drawTextWithShadow(
-                textRenderer, "Particles",
-                centerX - 120, centerY - 10, 0xFF00BFFF
-            );
-
-            context.drawTextWithShadow(
-                textRenderer, "Animations",
-                centerX - 120, centerY + 15, 0xFFFFFFFF
-            );
-
-            context.drawCenteredTextWithShadow(
-                textRenderer, "Right Shift to close",
-                centerX, centerY + 75, 0xFF00BFFF
-            );
-
-            super.render(context, mouseX, mouseY, delta);
+            super.render(graphics, mouseX, mouseY, delta);
         }
 
         @Override
-        public boolean shouldPause() {
+        public boolean isPauseScreen() {
             return false;
-        }
-
-        @Override
-        public boolean keyPressed(int keyCode, int scanCode,
-                                  int modifiers) {
-            if (keyCode == GLFW.GLFW_KEY_RIGHT_SHIFT) {
-                close();
-                return true;
-            }
-            return super.keyPressed(keyCode, scanCode, modifiers);
         }
     }
 }
-
